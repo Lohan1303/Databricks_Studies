@@ -1,0 +1,811 @@
+{
+  "datasets": [
+    {
+      "name": "3af49021",
+      "displayName": "Canada Sales Summary by Year and Month",
+      "queryLines": [
+        "select\r\n",
+        "  year(orderdate) order_yr,\r\n",
+        "  date_trunc('MM',orderdate) orderdate,\r\n",
+        "  month(orderdate) order_mt,\r\n",
+        "  sum(orderamt) sum_orderamt\r\n",
+        "from\r\n",
+        "  databricks_simulated_canada_sales_and_opportunities_data.v01.orders\r\n",
+        "group by\r\n",
+        "  all\r\n",
+        "order by\r\n",
+        "  1\r\n",
+        "limit 100\r\n"
+      ]
+    },
+    {
+      "name": "b031046b",
+      "displayName": "orders",
+      "queryLines": [
+        "SELECT *,year(orderdate) order_yr FROM databricks_simulated_canada_sales_and_opportunities_data.v01.orders"
+      ]
+    },
+    {
+      "name": "08528a8e",
+      "displayName": "Canada Annual Sales and Goals Summary",
+      "queryLines": [
+        "select\r\n",
+        "  year(orderdate) order_yr,\r\n",
+        "  sum(orderamt) sum_orderamt,\r\n",
+        "  case\r\n",
+        "    when year(orderdate) = 2021 then 14000000\r\n",
+        "    when year(orderdate) = 2022 then 80000000\r\n",
+        "    when year(orderdate) = 2023 then 84000000\r\n",
+        "    when year(orderdate) = 2024 then 94000000\r\n",
+        "    else 0 end order_amt_goal\r\n",
+        "from\r\n",
+        "  databricks_simulated_canada_sales_and_opportunities_data.v01.orders\r\n",
+        "group by\r\n",
+        "  all\r\n",
+        "order by\r\n",
+        "  1\r\n",
+        "limit 100"
+      ]
+    },
+    {
+      "name": "f9a60c91",
+      "displayName": "Canadian Customer Count by Province",
+      "queryLines": [
+        "select\r\n",
+        "  CASE \r\n",
+        "    WHEN province = 'AB' THEN 'Alberta'\r\n",
+        "    WHEN province = 'BC' THEN 'British Columbia'\r\n",
+        "    WHEN province = 'MB' THEN 'Manitoba'\r\n",
+        "    WHEN province = 'ON' THEN 'Ontario'\r\n",
+        "    WHEN province = 'QC' THEN 'Quebec'\r\n",
+        "    WHEN province = 'SK' THEN 'Saskatchewan'\r\n",
+        "    WHEN province = 'YT' THEN 'Yukon'\r\n",
+        "    ELSE 'OTHERS'\r\n",
+        "  END province,\r\n",
+        "  count(1) qty\r\n",
+        "from\r\n",
+        "  databricks_simulated_canada_sales_and_opportunities_data.v01.customers\r\n",
+        "group by\r\n",
+        "  1\r\n",
+        "order by\r\n",
+        "  1\r\n",
+        "limit 100"
+      ]
+    },
+    {
+      "name": "f9fd8e64",
+      "displayName": "Canadian Sales and Opportunities by Province",
+      "queryLines": [
+        "select\r\n",
+        "  CASE\r\n",
+        "    WHEN province = 'AB' THEN 'Alberta'\r\n",
+        "    WHEN province = 'BC' THEN 'British Columbia'\r\n",
+        "    WHEN province = 'MB' THEN 'Manitoba'\r\n",
+        "    WHEN province = 'ON' THEN 'Ontario'\r\n",
+        "    WHEN province = 'QC' THEN 'Quebec'\r\n",
+        "    WHEN province = 'SK' THEN 'Saskatchewan'\r\n",
+        "    WHEN province = 'YT' THEN 'Yukon'\r\n",
+        "    ELSE 'OTHERS'\r\n",
+        "  end as province,\r\n",
+        "  productid,\r\n",
+        "  count(1) qty\r\n",
+        "from\r\n",
+        "  databricks_simulated_canada_sales_and_opportunities_data.v01.orders a\r\n",
+        "    inner join databricks_simulated_canada_sales_and_opportunities_data.v01.customers b\r\n",
+        "      on a.customerid = b.customerid\r\n",
+        "group by\r\n",
+        "  all\r\n",
+        "order by\r\n",
+        "  1,\r\n",
+        "  2\r\n",
+        "limit 100"
+      ]
+    },
+    {
+      "name": "83ddc3ec",
+      "displayName": "Canadian Sales Data by salesrep, Year and Month",
+      "queryLines": [
+        "select\r\n",
+        "  year(orderdate) order_yr,\r\n",
+        "  month(orderdate) order_mt,\r\n",
+        "  salesrep,\r\n",
+        "  sum(orderamt) sum_orderamt\r\n",
+        "from\r\n",
+        "  databricks_simulated_canada_sales_and_opportunities_data.v01.orders\r\n",
+        "group by\r\n",
+        "  all\r\n",
+        "limit 100"
+      ]
+    },
+    {
+      "name": "54a32a2c",
+      "displayName": "Canadian Product Sales by Year and Month",
+      "queryLines": [
+        "select\r\n",
+        "   productid\r\n",
+        "  ,year(orderdate) order_yr\r\n",
+        "  ,month(orderdate) order_mt\r\n",
+        "  ,sum(orderamt)\r\n",
+        "from\r\n",
+        "  databricks_simulated_canada_sales_and_opportunities_data.v01.orders\r\n",
+        "group by all \r\n",
+        "order by 1,2,3\r\n",
+        "-- limit 100"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "50915b2c",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "c1d69f5d",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Canada Sales\n",
+                "\n",
+                "This dashboard helps support and evaluate sales operation\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "c0cf4ea8",
+            "queries": [
+              {
+                "name": "dashboards/01f0708f1dd917c996f12c5834f6bb90/datasets/01f07099d22717c3bf2085f664a56822_order_yr",
+                "query": {
+                  "datasetName": "08528a8e",
+                  "fields": [
+                    {
+                      "name": "order_yr",
+                      "expression": "`order_yr`"
+                    },
+                    {
+                      "name": "order_yr_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f0708f1dd917c996f12c5834f6bb90/datasets/01f0708f22c515a585c96b9b9c089e90_order_yr",
+                "query": {
+                  "datasetName": "3af49021",
+                  "fields": [
+                    {
+                      "name": "order_yr",
+                      "expression": "`order_yr`"
+                    },
+                    {
+                      "name": "order_yr_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f0708f1dd917c996f12c5834f6bb90/datasets/01f070a11a4d1178881ec69b107e64ae_order_yr",
+                "query": {
+                  "datasetName": "83ddc3ec",
+                  "fields": [
+                    {
+                      "name": "order_yr",
+                      "expression": "`order_yr`"
+                    },
+                    {
+                      "name": "order_yr_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "order_yr",
+                    "displayName": "order_yr",
+                    "queryName": "dashboards/01f0708f1dd917c996f12c5834f6bb90/datasets/01f07099d22717c3bf2085f664a56822_order_yr"
+                  },
+                  {
+                    "fieldName": "order_yr",
+                    "displayName": "order_yr",
+                    "queryName": "dashboards/01f0708f1dd917c996f12c5834f6bb90/datasets/01f0708f22c515a585c96b9b9c089e90_order_yr"
+                  },
+                  {
+                    "fieldName": "order_yr",
+                    "displayName": "order_yr",
+                    "queryName": "dashboards/01f0708f1dd917c996f12c5834f6bb90/datasets/01f070a11a4d1178881ec69b107e64ae_order_yr"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Year"
+              },
+              "selection": {
+                "defaultSelection": {
+                  "operator": {
+                    "operator": "AND",
+                    "args": []
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "6fce3c1a",
+            "queries": [
+              {
+                "name": "dashboards/01f0708f1dd917c996f12c5834f6bb90/datasets/01f0709ba3501198814ed534da48b8a6_province",
+                "query": {
+                  "datasetName": "f9a60c91",
+                  "fields": [
+                    {
+                      "name": "province",
+                      "expression": "`province`"
+                    },
+                    {
+                      "name": "province_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f0708f1dd917c996f12c5834f6bb90/datasets/01f0709e8a551d339248419fe010a256_province",
+                "query": {
+                  "datasetName": "f9fd8e64",
+                  "fields": [
+                    {
+                      "name": "province",
+                      "expression": "`province`"
+                    },
+                    {
+                      "name": "province_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "province",
+                    "displayName": "province",
+                    "queryName": "dashboards/01f0708f1dd917c996f12c5834f6bb90/datasets/01f0709ba3501198814ed534da48b8a6_province"
+                  },
+                  {
+                    "fieldName": "province",
+                    "displayName": "province",
+                    "queryName": "dashboards/01f0708f1dd917c996f12c5834f6bb90/datasets/01f0709e8a551d339248419fe010a256_province"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Province"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 1,
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "910ccbcf",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3af49021",
+                  "fields": [
+                    {
+                      "name": "order_yr",
+                      "expression": "`order_yr`"
+                    },
+                    {
+                      "name": "order_mt",
+                      "expression": "`order_mt`"
+                    },
+                    {
+                      "name": "sum(sum_orderamt)",
+                      "expression": "SUM(`sum_orderamt`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "order_mt",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Month"
+                },
+                "y": {
+                  "fieldName": "sum(sum_orderamt)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "displayName": "Revenue"
+                },
+                "color": {
+                  "fieldName": "order_yr",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order"
+                    }
+                  },
+                  "displayName": "order_yr"
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 4
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 5
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 6
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 7
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 8
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 9
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 10
+                  }
+                ],
+                "layout": "stack"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "d6bd4dac",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "08528a8e",
+                  "fields": [
+                    {
+                      "name": "sum(order_amt_goal)",
+                      "expression": "SUM(`order_amt_goal`)"
+                    },
+                    {
+                      "name": "sum(sum_orderamt)",
+                      "expression": "SUM(`sum_orderamt`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`order_yr` IN (`order_yr`) OR TRUE"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(sum_orderamt)",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "CAD",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    },
+                    "hideGroupSeparator": false
+                  },
+                  "style": {
+                    "bold": true,
+                    "rules": [
+                      {
+                        "condition": {
+                          "operator": "<="
+                        },
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        },
+                        "bold": true
+                      },
+                      {
+                        "condition": {
+                          "operator": ">="
+                        },
+                        "color": "#00A972",
+                        "bold": true
+                      }
+                    ]
+                  },
+                  "displayName": "Sum of sum_orderamt"
+                },
+                "target": {
+                  "fieldName": "sum(order_amt_goal)",
+                  "displayName": "Sum of order_amt_goal"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Sales Goal ",
+                "showDescription": false
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "da3d17fc",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f9a60c91",
+                  "fields": [
+                    {
+                      "name": "qty",
+                      "expression": "`qty`"
+                    },
+                    {
+                      "name": "province",
+                      "expression": "`province`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "qty",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  },
+                  "displayName": "Customer count"
+                },
+                "color": {
+                  "fieldName": "province",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Ontario",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 6
+                        }
+                      },
+                      {
+                        "value": "Alberta",
+                        "color": "#707BBF"
+                      }
+                    ]
+                  },
+                  "displayName": "province"
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Customer Distribution by province"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "a8ca5aef",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f9fd8e64",
+                  "fields": [
+                    {
+                      "name": "productid",
+                      "expression": "`productid`"
+                    },
+                    {
+                      "name": "province",
+                      "expression": "`province`"
+                    },
+                    {
+                      "name": "sum(qty)",
+                      "expression": "SUM(`qty`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "province",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "province"
+                },
+                "y": {
+                  "fieldName": "sum(qty)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Order quantity"
+                },
+                "color": {
+                  "fieldName": "productid",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "productid"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Product Preference by Province"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 14,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "7b720a12",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "83ddc3ec",
+                  "fields": [
+                    {
+                      "name": "salesrep",
+                      "expression": "`salesrep`"
+                    },
+                    {
+                      "name": "sum(sum_orderamt)",
+                      "expression": "SUM(`sum_orderamt`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "salesrep",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "salesrep"
+                },
+                "y": {
+                  "fieldName": "sum(sum_orderamt)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "CAD",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "displayName": "Sum of sum_orderamt"
+                },
+                "color": {
+                  "fieldName": "salesrep",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "salesrep"
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "ac8e8de4",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "54a32a2c",
+                  "fields": [
+                    {
+                      "name": "productid",
+                      "expression": "`productid`"
+                    },
+                    {
+                      "name": "sum(sum(orderamt))",
+                      "expression": "SUM(`sum(orderamt)`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "productid",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "productid"
+                },
+                "y": {
+                  "fieldName": "sum(sum(orderamt))",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "displayName": "Sum of sum(orderamt)"
+                },
+                "color": {
+                  "fieldName": "productid",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "productid"
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 8,
+            "width": 3,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ],
+  "uiSettings": {
+    "locale": "en-CA",
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    }
+  }
+}
