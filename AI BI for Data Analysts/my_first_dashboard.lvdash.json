@@ -137,7 +137,7 @@
   "pages": [
     {
       "name": "50915b2c",
-      "displayName": "Untitled page",
+      "displayName": "Sales Data",
       "layout": [
         {
           "widget": {
@@ -211,11 +211,28 @@
                   ],
                   "disaggregated": false
                 }
+              },
+              {
+                "name": "dashboards/01f0708f1dd917c996f12c5834f6bb90/datasets/01f070a2a1f61e658e78ac8d7adde866_order_yr",
+                "query": {
+                  "datasetName": "54a32a2c",
+                  "fields": [
+                    {
+                      "name": "order_yr",
+                      "expression": "`order_yr`"
+                    },
+                    {
+                      "name": "order_yr_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
               }
             ],
             "spec": {
               "version": 2,
-              "widgetType": "filter-single-select",
+              "widgetType": "filter-multi-select",
               "encodings": {
                 "fields": [
                   {
@@ -232,19 +249,23 @@
                     "fieldName": "order_yr",
                     "displayName": "order_yr",
                     "queryName": "dashboards/01f0708f1dd917c996f12c5834f6bb90/datasets/01f070a11a4d1178881ec69b107e64ae_order_yr"
+                  },
+                  {
+                    "fieldName": "order_yr",
+                    "displayName": "order_yr",
+                    "queryName": "dashboards/01f0708f1dd917c996f12c5834f6bb90/datasets/01f070a2a1f61e658e78ac8d7adde866_order_yr"
                   }
                 ]
               },
               "frame": {
                 "showTitle": true,
-                "title": "Year"
+                "title": "Year",
+                "showDescription": false
               },
-              "selection": {
-                "defaultSelection": {
-                  "operator": {
-                    "operator": "AND",
-                    "args": []
-                  }
+              "scale": {
+                "type": "categorical",
+                "sort": {
+                  "by": "natural-order"
                 }
               }
             }
@@ -385,7 +406,7 @@
                       "by": "natural-order"
                     }
                   },
-                  "displayName": "order_yr"
+                  "displayName": "YEAR"
                 },
                 "label": {
                   "show": true
@@ -631,12 +652,28 @@
                   "scale": {
                     "type": "categorical"
                   },
+                  "axis": {
+                    "hideLabels": false
+                  },
                   "displayName": "province"
                 },
                 "y": {
                   "fieldName": "sum(qty)",
                   "scale": {
                     "type": "quantitative"
+                  },
+                  "axis": {
+                    "hideLabels": true,
+                    "hideTitle": false
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    },
+                    "hideGroupSeparator": false
                   },
                   "displayName": "Order quantity"
                 },
@@ -651,6 +688,9 @@
               "frame": {
                 "showTitle": true,
                 "title": "Product Preference by Province"
+              },
+              "mark": {
+                "layout": "stack"
               }
             }
           },
@@ -794,6 +834,31 @@
           "position": {
             "x": 3,
             "y": 8,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "6ddbf9b8",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3af49021",
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {}
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 20,
             "width": 3,
             "height": 6
           }
